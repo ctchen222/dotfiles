@@ -1,6 +1,8 @@
 # Compatibility kept from the existing Alacritty/tmux workflow.
 term = xterm-256color
-theme = coolnight
+theme = TokyoNight
+background = #1a1b26
+foreground = #c0caf5
 
 # Ghostty-specific preferences retained from the previous config.
 macos-icon = xray
@@ -37,3 +39,4 @@ cursor-opacity = 1.0
 # Quick Terminal, moved away from the global macOS Save shortcut (Cmd+S).
 keybind = global:cmd+backquote=toggle_quick_terminal
 keybind = super+k=clear_screen
+
