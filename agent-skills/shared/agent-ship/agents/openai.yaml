@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Ship"
+  short_description: "Run Agent Skills release readiness checks"
+  default_prompt: "Start $agent-ship for this change"

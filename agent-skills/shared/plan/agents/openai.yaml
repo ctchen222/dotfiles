@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan"
+  short_description: "Break a spec into verified tasks"
+  default_prompt: "Start $plan for this change"

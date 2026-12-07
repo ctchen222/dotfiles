@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Review"
+  short_description: "Run the Agent Skills five-axis review"
+  default_prompt: "Start $agent-review for the current changes"

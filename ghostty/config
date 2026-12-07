@@ -1,0 +1,39 @@
+# Compatibility kept from the existing Alacritty/tmux workflow.
+term = xterm-256color
+theme = coolnight
+
+# Ghostty-specific preferences retained from the previous config.
+macos-icon = xray
+font-thicken = true
+mouse-hide-while-typing = true
+
+# Alacritty font and spacing parity.
+font-family = "MesloLGS Nerd Font Mono"
+font-size = 18
+window-padding-x = 10
+window-padding-y = 10
+
+# Alacritty's macOS Buttonless window equivalent.
+window-decoration = auto
+macos-titlebar-style = transparent
+macos-window-buttons = hidden
+macos-option-as-alt = true
+
+# Alacritty transparency and blur parity.
+background-opacity = 0.8
+background-blur = true
+
+# Preserve the existing Alacritty Shift+Return behavior for terminal TUIs.
+keybind = shift+enter=text:\x1b\r
+
+# Cursor visibility: hollow block with explicit text color so the glyph
+# under the cursor stays readable.
+cursor-style = block
+cursor-style-blink = true
+cursor-color = #ffe073
+cursor-text = #011423
+cursor-opacity = 1.0
+
+# Quick Terminal, moved away from the global macOS Save shortcut (Cmd+S).
+keybind = global:cmd+backquote=toggle_quick_terminal
+keybind = super+k=clear_screen

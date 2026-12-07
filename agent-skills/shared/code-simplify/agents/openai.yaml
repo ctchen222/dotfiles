@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Simplify"
+  short_description: "Reduce complexity without behavior changes"
+  default_prompt: "Start $code-simplify for this change"
