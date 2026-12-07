@@ -1,10 +1,14 @@
 #!/bin/bash
 
-sketchybar --add alias "Control Center,Sound" right \
-	--rename "Control Center,Sound" volume_alias \
-	--set volume_alias icon.drawing=off \
-	label.drawing=off \
-	alias.color="$WHITE" \
-	background.padding_right=0 \
-	background.padding_left=0 \
-	width=35
+volume=(
+  icon="􀊩"
+  icon.color="$WHITE"
+  label.drawing=off
+  script="$PLUGIN_DIR/volume.sh"
+  padding_left=2
+  padding_right=2
+)
+
+sketchybar --add item volume right \
+  --set volume "${volume[@]}" \
+  --subscribe volume volume_change

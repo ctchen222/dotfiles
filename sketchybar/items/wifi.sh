@@ -1,12 +1,14 @@
 #!/bin/bash
 
-sketchybar --add alias "Control Center,WiFi" right \
-	--rename "Control Center,WiFi" wifi_alias \
-	--set wifi_alias icon.drawing=on \
-	label.drawing=off \
-	alias.color=$WHITE \
-	padding_left=5 \
-	background.padding_right=0 \
-	background.padding_left=0 \
-	width=28 \
-	--subscribe wifi_alias wifi_change
+wifi=(
+  icon="􀙇"
+  icon.color="$WHITE"
+  label.drawing=off
+  script="$PLUGIN_DIR/wifi.sh"
+  padding_left=2
+  padding_right=2
+)
+
+sketchybar --add item wifi right \
+  --set wifi "${wifi[@]}" \
+  --subscribe wifi wifi_change

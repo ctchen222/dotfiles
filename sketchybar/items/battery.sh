@@ -1,23 +1,21 @@
 #!/bin/bash
 
 battery=(
-	script="$PLUGIN_DIR/battery.sh"
-	icon.font="$FONT:Regular:19.0"
-	# icon.color="$GREEN"
-	padding_right=0
-	padding_left=10
-	label.drawing=on
-	update_freq=120
-	updates=on
+  script="$PLUGIN_DIR/battery.sh"
+  icon.font="$FONT:Regular:16.0"
+  label.font="$FONT:Medium:12.0"
+  update_freq=120
+  updates=on
+  padding_left=2
+  padding_right=8
 )
-status_bracket=(
-	background.color="$BACKGROUND_1"
-	background.border_color="$TRANSPARENT"
-	background.border_width=2
-	background.height=30
-)
+
 sketchybar --add item battery right \
-	--set battery "${battery[@]}" \
-	--subscribe battery power_source_change system_woke
-sketchybar --add bracket status brew vpn_alias input_alias wifi_alias volume_alias battery \
-	--set status "${status_bracket[@]}"
+  --set battery "${battery[@]}" \
+  --subscribe battery power_source_change system_woke
+
+# Group right items
+sketchybar --add bracket status wifi volume battery \
+  --set status background.color="$BAR_COLOR" \
+                background.corner_radius=0 \
+                background.height=24

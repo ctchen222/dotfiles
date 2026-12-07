@@ -13,6 +13,7 @@ for sid in $(aerospace list-workspaces --monitor 1); do
         background.border_width=0 \
         background.height=25 \
         icon="$sid" \
+        icon.color=0xFF333333 \
         icon.padding_left=10 \
         icon.shadow.distance=4 \
         icon.shadow.color=0xA0000000 \

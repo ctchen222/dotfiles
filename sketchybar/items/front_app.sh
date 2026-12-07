@@ -1,14 +1,13 @@
 #!/bin/bash
 
 front_app=(
-  label.font="$FONT:Black:12.0"
-  label.drawing=off
-  icon.background.drawing=on
+  label.font="$FONT:Medium:13.0"
+  label.color="$WHITE"
+  icon.drawing=off
   display=active
   script="$PLUGIN_DIR/front_app.sh"
   click_script="open -a 'Mission Control'"
-  padding_right=10
-  padding_left=0
+  padding_left=4
 )
 
 sketchybar --add item front_app left \

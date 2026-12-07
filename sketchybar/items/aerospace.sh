@@ -7,45 +7,37 @@ for sid in $(aerospace list-workspaces --monitor 1); do
   sketchybar --add item space.$sid left \
     --subscribe space.$sid aerospace_workspace_change \
     --set space.$sid \
+    click_script="aerospace workspace $sid" \
     drawing=off \
-    background.color=0x44ffffff \
-    background.corner_radius=10 \
-    background.drawing=on \
-    background.border_color=0xAAFFFFFF \
-    background.border_width=0 \
-    background.height=25 \
+    background.color="$BACKGROUND_2" \
+    background.corner_radius=0 \
+    background.drawing=off \
+    background.height=22 \
     icon="$sid" \
-    icon.padding_left=10 \
-    label.font="sketchybar-app-font:Regular:16.0" \
-    label.padding_right=20 \
-    label.padding_left=0 \
-    label.y_offset=-1 \
+    icon.font="$FONT:Bold:12.0" \
+    icon.color="$GREY" \
+    icon.padding_left=6 \
+    icon.padding_right=6 \
+    label.drawing=off \
     script="$PLUGIN_DIR/aerospace.sh $sid"
 done
 
-# Load Icons on startup
+# Load on startup
 for sid in $(aerospace list-workspaces --monitor 1 --empty no); do
-  apps=$(aerospace list-windows --workspace "$sid" | awk -F'|' '{gsub(/^ *| *$/, "", $2); print $2}')
-
   sketchybar --set space.$sid drawing=on
-
-  icon_strip=" "
-  if [ "${apps}" != "" ]; then
-    while read -r app; do
-      icon_strip+=" $($PLUGIN_DIR/icon_map.sh "$app")"
-    done <<<"${apps}"
-  else
-    icon_strip=""
-  fi
-  sketchybar --set space.$sid label="$icon_strip"
 done
 
+# Initialize the focused workspace highlight after a bar reload.
+CURRENT_WORKSPACE=$(aerospace list-workspaces --focused)
+sketchybar --set space.$CURRENT_WORKSPACE background.drawing=on \
+  background.corner_radius=4 background.color="$BLUE" icon.color="$BLACK"
+
 sketchybar --add item space_separator left \
-  --set space_separator icon="􀆊" \
-  icon.font="$FONT:Heavy:16.0" \
-  icon.padding_left=4 \
-  padding_left=10 \
-  padding_right=15 \
+  --set space_separator icon="│" \
+  icon.font="$FONT:Regular:11.0" \
+  icon.color="0x88565F89" \
+  icon.padding_left=6 \
+  icon.padding_right=6 \
   label.drawing=off \
   background.drawing=off \
   script="$PLUGIN_DIR/space_windows.sh" \

@@ -1,5 +1,8 @@
-#!/bin/sh
+#!/bin/bash
 
-sketchybar --add item clock right \
-    --set clock update_freq=10 script="$PLUGIN_DIR/clock.sh" \
-    --add item volume right
+sketchybar --add item clock center \
+    --set clock \
+    update_freq=10 \
+    icon=􀐫 \
+    icon.color=$YELLOW \
+    script="$PLUGIN_DIR/clock.sh"
