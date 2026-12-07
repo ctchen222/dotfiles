@@ -1,0 +1,4 @@
+interface:
+  display_name: "Webperf"
+  short_description: "Measure browser performance"
+  default_prompt: "Start $webperf for this web app"

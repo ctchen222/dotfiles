@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec"
+  short_description: "Write and review a spec before coding"
+  default_prompt: "Start $spec for this change"
