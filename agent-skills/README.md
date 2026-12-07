@@ -4,6 +4,17 @@
 The personal `~/.claude/skills` and `~/.codex/skills` directories can point to
 this directory on a machine after cloning this repository.
 
+`AGENT_INSTRUCTIONS.md` is the shared global instruction file. The personal
+Codex and Claude Code instruction files can point to it as well:
+
+```sh
+ln -sfn "$(pwd)/agent-skills/AGENT_INSTRUCTIONS.md" "$HOME/.codex/AGENTS.md"
+ln -sfn "$(pwd)/agent-skills/AGENT_INSTRUCTIONS.md" "$HOME/.claude/CLAUDE.md"
+```
+
+If either instruction path is a regular file, preserve or back it up before
+replacing it with the symlink.
+
 On macOS or Linux, from the root of this repository:
 
 ```sh
