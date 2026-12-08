@@ -4,4 +4,4 @@ if [[ -x /opt/homebrew/bin/rg ]]; then
     command /opt/homebrew/bin/rg "$@"
   }
 fi
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

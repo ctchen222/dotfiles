@@ -1,6 +1,6 @@
 # OPENSPEC:START
 # OpenSpec shell completions configuration
-fpath=("/Users/ctchen/.oh-my-zsh/custom/completions" $fpath)
+fpath=("$HOME/.oh-my-zsh/custom/completions" $fpath)
 autoload -Uz compinit
 compinit
 # OPENSPEC:END
@@ -43,8 +43,10 @@ alias kff="kubectl --context furfriend-vps"
 # ---- Zoxide (better cd) ----
 eval "$(zoxide init zsh)"
 
-export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-export PATH="$JAVA_HOME/bin:$PATH"
+if JAVA_HOME=$(/usr/libexec/java_home -v 21 2>/dev/null); then
+  export JAVA_HOME
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
 
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -65,9 +67,9 @@ function y() {
 }
 
 # Added by Windsurf
-export PATH="/Users/ctchen/.codeium/windsurf/bin:$PATH"
+export PATH="$HOME/.codeium/windsurf/bin:$PATH"
 
-export PATH="/Users/ctchen/.bun/bin:$PATH"
+export PATH="$HOME/.bun/bin:$PATH"
 
 # alias code = "open $1 -a "\Visuail Studio Code\""
 # alias cursor = "open $1 -a "\Cursor\""
@@ -75,16 +77,16 @@ export PATH="/Users/ctchen/.bun/bin:$PATH"
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 
 # Turso
-export PATH="$PATH:/Users/ctchen/.turso"
+export PATH="$PATH:$HOME/.turso"
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/ctchen/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/ctchen/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/ctchen/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/ctchen/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
 
 # Claude Code Templates - Global Agents
-export PATH="/Users/ctchen/.claude-code-templates/bin:$PATH"
+export PATH="$HOME/.claude-code-templates/bin:$PATH"
 
 # ---- Option+Left/Right: 單詞間跳轉 ----
 bindkey "^[[1;3D" backward-word    # Option+Left
