@@ -48,15 +48,15 @@ assert_option() {
   }
 }
 
-expected_default='#[fg=#002b36,bg=#002b36]#[default] #I  #W #[fg=#002b36,bg=#002b36,nobold,nounderscore,noitalics]'
-expected_current='#[fg=#002b36,bg=#eee8d5]#[fg=#b58900,bg=#eee8d5] #I #[fg=#eee8d5,bg=#b58900] #W #[fg=#b58900,bg=#002b36,nobold]'
+expected_default='#[fg=#1a2640 bg=default nobold]#[bg=#1a2640]#[fg=#{?window_bell_flag,#e0af68,#737daa}]#I #W#{?window_zoomed_flag, 󰍊,}#[fg=#1a2640 bg=default nobold]#[default]'
+expected_current='#[fg=#3d59a1 bg=default nobold]#[bg=#3d59a1]#[fg=#7dcfff bold]#I #[fg=#ffffff]#W#{?window_zoomed_flag, 󰍊,}#[fg=#3d59a1 bg=default nobold]#[default]'
 
 assert_option window-style 'bg=default'
 assert_option window-active-style 'bg=default'
-assert_option status-bg '#002b36'
-assert_option window-status-separator ''
-assert_option window-status-style 'NONE,fg=#839496,bg=#002b36'
-assert_option window-status-current-style 'fg=colour166,bg=default,bright'
+assert_option status-bg 'default'
+assert_option window-status-separator '  '
+assert_option window-status-style 'default'
+assert_option window-status-current-style 'default'
 assert_option window-status-format "$expected_default"
 assert_option window-status-current-format "$expected_current"
 
@@ -70,6 +70,6 @@ HOME="$test_home" tmux -L "$socket" rename-window -t tabs:editor renamed
 renamed_window="$(HOME="$test_home" tmux -L "$socket" display-message -p -t tabs:renamed '#W')"
 [[ "$renamed_window" == renamed ]]
 expanded_current="$(HOME="$test_home" tmux -L "$socket" display-message -p -t tabs:renamed '#{T:window-status-current-format}')"
-[[ "$expanded_current" == *' renamed '* ]]
+[[ "$expanded_current" == *'renamed'* ]]
 
 printf 'tmux window tab checks passed\n'
