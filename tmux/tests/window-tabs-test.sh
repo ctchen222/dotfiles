@@ -48,14 +48,14 @@ assert_option() {
   }
 }
 
-expected_default='#[fg=#1a2640 bg=default nobold]#[bg=#1a2640]#[fg=#{?window_bell_flag,#e0af68,#737daa}]#I #W#{?window_zoomed_flag, 󰍊,}#[fg=#1a2640 bg=default nobold]#[default]'
+expected_default='#[fg=#1a2640 bg=default nobold]#[bg=#1a2640]#[fg=#{?window_bell_flag,#e0af68,#{?#{P:#{?@agent_running,1,}},#e0af68,default}}]#I #W#{?window_zoomed_flag, 󰍊,}#[fg=#1a2640 bg=default nobold]#[default]'
 expected_current='#[fg=#3d59a1 bg=default nobold]#[bg=#3d59a1]#[fg=#7dcfff bold]#I #[fg=#ffffff]#W#{?window_zoomed_flag, 󰍊,}#[fg=#3d59a1 bg=default nobold]#[default]'
 
 assert_option window-style 'bg=default'
 assert_option window-active-style 'bg=default'
 assert_option status-bg 'default'
 assert_option window-status-separator '  '
-assert_option window-status-style 'default'
+assert_option window-status-style 'fg=#737daa'
 assert_option window-status-current-style 'default'
 assert_option window-status-format "$expected_default"
 assert_option window-status-current-format "$expected_current"

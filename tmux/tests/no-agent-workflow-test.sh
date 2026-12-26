@@ -3,7 +3,8 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-if rg -n -i 'tmux-agent-status|@agent-|catppuccin_agent|Agent Inbox' \
+# `@agent-indicator-*` belongs to accessd/tmux-agent-indicator, which is in use.
+if rg -n -i -P 'tmux-agent-status|@agent-(?!indicator-)|catppuccin_agent|Agent Inbox' \
   "$repo_root/tmux/tmux.conf" \
   "$repo_root/tmux/manage-layout.sh" \
   "$repo_root/tmux/catppuccin" \
