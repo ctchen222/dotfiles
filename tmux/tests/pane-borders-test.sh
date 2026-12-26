@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-tmux_root="/Users/ctchen/.config/tmux"
+tmux_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 config="$tmux_root/tmux.conf"
 border_script="$tmux_root/script/update-pane-borders.sh"
 socket="streamlined-ui-test-$$"
@@ -30,19 +30,26 @@ grep -Fq 'set -g allow-set-title off' "$config"
 tmux -L "$socket" -f /dev/null new-session -d -s streamlined
 window_id="$(tmux -L "$socket" display-message -p '#{window_id}')"
 
-TMUX_SOCKET_NAME="$socket" "$border_script" "$window_id"
-actual="$(tmux -L "$socket" show-options -w -v -t "$window_id" pane-border-status)"
-assert_equal "off" "$actual" "one pane hides the title border"
+border_status() {
+  TMUX_SOCKET_NAME="$socket" "$border_script" "$window_id"
+  tmux -L "$socket" show-options -w -v -t "$window_id" pane-border-status
+}
+
+# Title rows are opt-in: without @pane-title-rows the border status stays off.
+assert_equal "off" "$(border_status)" "one pane hides the title border"
 
 tmux -L "$socket" split-window -d -t "$window_id"
-TMUX_SOCKET_NAME="$socket" "$border_script" "$window_id"
-actual="$(tmux -L "$socket" show-options -w -v -t "$window_id" pane-border-status)"
-assert_equal "top" "$actual" "two panes show the title border"
+assert_equal "off" "$(border_status)" "two panes stay untitled by default"
+
+tmux -L "$socket" set-option -g @pane-title-rows 1
+assert_equal "top" "$(border_status)" "two panes show the title border when title rows are on"
 
 pane_to_kill="$(tmux -L "$socket" list-panes -t "$window_id" -F '#{pane_id}' | tail -n 1)"
 tmux -L "$socket" kill-pane -t "$pane_to_kill"
-TMUX_SOCKET_NAME="$socket" "$border_script" "$window_id"
-actual="$(tmux -L "$socket" show-options -w -v -t "$window_id" pane-border-status)"
-assert_equal "off" "$actual" "returning to one pane hides the title border"
+assert_equal "off" "$(border_status)" "returning to one pane hides the title border"
+
+tmux -L "$socket" split-window -d -t "$window_id"
+tmux -L "$socket" set-option -g @pane-title-rows 0
+assert_equal "off" "$(border_status)" "turning title rows off hides the title border again"
 
 printf 'pane border checks passed\n'

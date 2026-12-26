@@ -16,10 +16,14 @@ update_window() {
   local window_id="$1"
   local pane_count
   local border_status="off"
+  local title_rows
 
-  pane_count="$(tmux_call display-message -p -t "$window_id" '#{window_panes}' 2>/dev/null)" || return 0
-  if ((pane_count > 1)); then
-    border_status="top"
+  title_rows="$(tmux_call show-option -gqv @pane-title-rows 2>/dev/null || true)"
+  if [[ "$title_rows" == "1" ]]; then
+    pane_count="$(tmux_call display-message -p -t "$window_id" '#{window_panes}' 2>/dev/null)" || return 0
+    if ((pane_count > 1)); then
+      border_status="top"
+    fi
   fi
 
   tmux_call set-option -w -t "$window_id" pane-border-status "$border_status"

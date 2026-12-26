@@ -56,5 +56,5 @@ for binding in N T V v; do
   HOME="$test_home" tmux -L "$socket" list-keys -T prefix "$binding" >/dev/null
 done
 
-[[ "$(HOME="$test_home" tmux -L "$socket" show-option -gqv pane-border-lines)" == spaces ]]
+[[ "$(HOME="$test_home" tmux -L "$socket" show-option -gqv pane-border-lines)" == heavy ]]
 printf 'full tmux config smoke checks passed\n'
