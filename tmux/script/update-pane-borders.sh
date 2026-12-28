@@ -9,7 +9,7 @@ if [[ -n "${TMUX_SOCKET_NAME:-}" ]]; then
 fi
 
 tmux_call() {
-  tmux "${tmux_args[@]}" "$@"
+  tmux ${tmux_args[@]+"${tmux_args[@]}"} "$@"
 }
 
 update_window() {
